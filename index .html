@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f8fafc"><title>HFD × DAE｜每日飲水採食自動總覽・雲端同步</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#1f2937;background:#f8fafc;font-size:18px}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer;min-height:48px;border-radius:12px;border:1px solid #cbd5e1;background:white;color:#1f2937;padding:9px 15px;font-weight:700}button.primary{background:#205c88;color:#fff;border-color:#205c88}button.danger{color:#b91c1c}.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.sidebar{background:white;border-right:1px solid #e2e8f0;padding:26px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font-size:1.35rem;font-weight:800;margin:4px 8px 24px}.nav{display:grid;gap:7px}.nav button{text-align:left;border:0;font-weight:650;background:transparent}.nav button.active{background:#e9f1fa;color:#164f7c}.main{min-width:0;max-width:1420px;width:100%;margin:auto;padding:30px 34px 65px}h1{font-size:2rem;line-height:1.25;margin:4px 0 12px}h2{font-size:1.45rem;margin:0 0 20px}h3{font-size:1.12rem;margin:0 0 12px}.sub{color:#64748b}.panel{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 2px 6px #0f172a07}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:17px}.metric b{display:block;font-size:1.65rem;margin-top:8px;color:#164f7c}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:7px;font-weight:700}.field small{font-weight:400;color:#64748b}input,select,textarea{width:100%;min-height:52px;border-radius:12px;border:1.5px solid #b9c6d6;background:#fff;padding:12px 13px;color:#172554;font-size:1.08rem}textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #bfdbfe;border-color:#2563eb}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.notice{padding:14px 16px;background:#f1f5f9;border-left:4px solid #64748b;border-radius:7px;line-height:1.7}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.result{background:#eef6fc;padding:14px;border-radius:10px}.result b{font-size:1.5rem;display:block;color:#15537e}.tablewrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:720px}th,td{padding:12px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #e2e8f0}th{background:#f1f5f9;color:#334155}td input,td select{min-height:43px;min-width:96px;font-size:1rem;padding:7px}td textarea{min-height:70px}.section{display:none}.section.active{display:block}.hint{color:#64748b;font-size:.88rem;line-height:1.6}.mobilebar{display:none}.status{font-size:.88rem;color:#475569;margin:12px 0}.badge{display:inline-block;border-radius:99px;background:#eaf2fc;color:#174d77;padding:5px 12px;font-weight:800}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.check{display:flex;align-items:center;gap:8px}.check input{width:22px;min-height:22px}.foot{color:#64748b;font-size:.86rem;line-height:1.7;margin-top:20px}.full{grid-column:1/-1}
+@media(max-width:980px){.shell{display:block}.sidebar{display:none}.main{padding:24px 16px 75px}.mobilebar{display:flex;gap:8px;overflow-x:auto;background:white;padding:12px;position:sticky;top:0;z-index:10;border-bottom:1px solid #e2e8f0}.mobilebar button{flex:0 0 auto;white-space:nowrap}.mobilebar button.active{background:#e9f1fa;color:#164f7c}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){:root{font-size:19px}.main{padding:20px 12px 65px}h1{font-size:1.75rem}h2{font-size:1.35rem}.panel{padding:18px 14px}.fields,.results,.grid2{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric{padding:12px}.metric b{font-size:1.3rem}button{min-height:52px}.actions button{flex:1 0 42%}.tablewrap{border:0;overflow:visible}table{min-width:0}table thead{display:none}table,table tbody,table tr,table td{display:block;width:100%}table tr{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:12px 0;background:#fff}table td{border:0;padding:8px 3px;display:flex;flex-direction:column;gap:6px}table td:before{content:attr(data-label);font-weight:800;color:#475569}table td input,table td select,table td textarea{width:100%;min-width:0}.mobilebar{padding:8px}}
+.measure-box{border:1px solid #dbeafe;border-radius:15px;padding:18px;background:#fbfdff}.measure-box h2{margin:0 0 12px}.previous-value{font-size:1.04rem;font-weight:800;color:#164f7c;background:#eaf4ff;border-radius:12px;padding:12px;margin:12px 0;line-height:1.6}.computed-line{font-size:1.1rem;font-weight:800;color:#17633b;border-top:1px solid #dbeafe;margin-top:14px;padding-top:12px}.fields.narrow{grid-template-columns:1fr}.fields.narrow input{min-height:52px}@media print{.sidebar,.mobilebar,.actions{display:none}.shell{display:block}.section{display:block;page-break-before:always}.main{padding:0}.panel{break-inside:avoid}}
+
+.cloud-status{font-weight:800;padding:12px 15px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;margin:12px 0;color:#164f7c}
+.login-screen{position:fixed;inset:0;z-index:1000;background:#f8fafc;display:grid;place-items:center;padding:20px;overflow:auto}
+.weekly-chart{width:100%;overflow-x:auto;margin-top:18px}.weekly-chart svg{max-width:100%;height:auto;display:block}.chart-legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.chart-legend span{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700}.chart-dot{width:12px;height:12px;border-radius:50%;display:inline-block}.chart-note{font-size:.9rem;color:#64748b}.login-screen[hidden]{display:none}.login-box{background:#fff;border:1px solid #cbd5e1;border-radius:20px;padding:32px;max-width:540px;width:100%;box-shadow:0 8px 35px #0f172a12}
+.login-box h1{font-size:1.65rem}.login-box .field{margin:16px 0}.small-note{font-size:.9rem;color:#64748b;line-height:1.6}.cloud-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.cloud-actions button{min-height:44px}
+@media(max-width:600px){.login-box{padding:22px 16px}}
+</style></head><body>
+<div class="mobilebar" id="mobileNav"></div><div class="shell"><aside class="sidebar"><div class="brand">🧪 HFD × DAE<br><span class="sub" style="font-size:.74rem">實驗管理工作台</span></div><nav class="nav" id="desktopNav"></nav><p class="foot">☁️ 免登入・公開共用資料。任何知道網址或 API 資訊的人都可能讀寫紀錄。正式原始研究資料請另存安全備份。</p></aside>
+<main class="main">
+<section class="section active" id="dashboard"><div class="cloud-status" id="cloudStatus">☁️ 正在連接五組新資料庫…</div><p class="notice">⚠️ 新版 5 組資料與舊版 4 組／10 籠資料分開保存；不能直接用新籠號覆寫舊紀錄。這是完全公開的共用紀錄系統。任何知道公開資料庫端點的人可能讀取、改動或刪除紀錄。不適合作為唯一正式研究資料保存處；請定期匯出離線備份。</p><div class="cloud-actions"><button onclick="cloudRefresh()">↻ 重新讀取雲端</button><button onclick="cloudRetry()">↑ 重試儲存</button></div><p class="notice" id="cloudUser">⚠️ 公開共用模式：無需登入，但任何取得公開端點的人都可能讀取或更改資料；請勿存放機密或個資。</p><span class="badge">5-GROUP PLAN · DAILY + WEEKLY v4</span><h1>HFD＋DAE 小鼠實驗</h1><p class="sub">規劃版｜五組｜30 隻｜15 籠｜每籠 2 隻｜16 週</p><div class="metrics"><div class="metric">小鼠目前週齡<b id="age">—</b></div><div class="metric">實驗進度<b id="progress">—</b></div><div class="metric">實驗第幾天<b id="dayCounter">—</b></div><div class="metric">距實驗結束<b id="remaining">—</b></div></div><div class="panel"><h2>基本日期與設定</h2><div class="fields"><label class="field">出生日期<input id="birth" type="date"></label><label class="field">實驗 Day 0（可修改）<input id="start" type="date"></label><label class="field">處理週數<input id="weeks" type="number" min="1" max="60"></label></div><div class="actions"><button class="primary" onclick="saveSettings()">儲存設定</button></div><p class="status" id="dateDetails"></p></div><div class="panel" id="dashboardDailyPanel"><h2>📋 每日飲水與採食量｜自動更新</h2><p class="hint">開啟網頁就會自動從雲端讀取最新紀錄；儲存、刪除或另一台裝置同步後也會更新。表格顯示 15 籠，沒有紀錄以「—」表示，不填 0。採食若跨 2–3 天量測，表內以「≈」標示平均分攤的每日估計值，並非當天單獨秤出的實測值。</p><div class="fields"><label class="field">查看日期<input id="dailySummaryDate" type="date" onchange="renderDailySummary()"></label><label class="field">查看期間<select id="dailySummaryMode" onchange="renderDailySummary()"><option value="one">選定日期（15 籠）</option><option value="seven" selected>最近 7 天（每日 × 籠）</option></select></label></div><div class="actions"><button onclick="cloudRefresh()">↻ 讀取最新雲端資料</button><button onclick="go('daily')">＋ 新增飲水／採食紀錄</button><button onclick="downloadDailySummaryCSV()">下載每日彙整 CSV</button></div><p class="hint" id="dailySummaryMeta" aria-live="polite"></p><div id="dashboardDailyTable"></div></div><div class="panel"><h2>每週趨勢預覽</h2><p class="hint">下方折線圖依實際紀錄自動更新。詳細圖表與每週統計請進入「📈 每週圖表」。</p><div id="dashboardMiniChart"></div></div><div class="panel"><h2>重要時程</h2><div id="milestones"></div></div><div class="panel"><h2>今日工作</h2><p>此為新實驗規劃工作台。待核准分組及新 Day 0 後，每日檢查飲水與健康、週一／三／五更換飼糧並記錄攝食、每週量測體重。</p><p class="notice">DAE 飲水屬整籠給藥；同籠兩隻不能當作兩個獨立給藥重複。若出現拒飲或動物不適，優先維持動物福利並依核准 SOP 處置。</p></div></section>
+<section class="section" id="design"><h1>實驗設計｜五組新方案</h1><p class="sub">30 隻 C57BL/6 雄鼠｜5 組 × 3 籠 × 2 隻｜16 週（規劃中）</p>
+<div class="panel"><div class="tablewrap"><table><thead><tr><th>組別</th><th>飼糧</th><th>DAE 劑量</th><th>隻數</th><th>籠號</th></tr></thead><tbody>
+<tr><td>G1 · LFD</td><td>LFD（約 10% kcal fat）</td><td>0</td><td>6</td><td>LFD-01 / 02 / 03</td></tr>
+<tr><td>G2 · HFD</td><td>HFD（約 60% kcal fat）</td><td>0</td><td>6</td><td>HFD-01 / 02 / 03</td></tr>
+<tr><td>G3 · Low</td><td>HFD</td><td>100 mg/kg/day</td><td>6</td><td>Low-Dose-DAE-01 / 02 / 03</td></tr>
+<tr><td>G4 · High</td><td>HFD</td><td>200 mg/kg/day</td><td>6</td><td>High-Dose-DAE-01 / 02 / 03</td></tr>
+<tr><td>G5 · LFD High</td><td>LFD</td><td>200 mg/kg/day</td><td>6</td><td>LFD-High-Dose-DAE-01 / 02 / 03</td></tr>
+</tbody></table></div>
+<p class="hint">保留既有耳洞，不重新打洞。每籠可以選擇（00、01）、（00、10）或（01、10），並填寫原始永久 Mouse ID（例如 C01-10）。設定會與其他裝置同步，並一起匯出到 Excel。</p></div>
+<div class="panel"><h2>15 籠／耳號配對設定（可修改預設）</h2><p class="hint"><b>預設規則：</b>各組的 01 籠＝00＋01、02 籠＝00＋10、03 籠＝01＋10，包含 LFD-01／02／03。00＝無打洞、01＝左耳、10＝右耳。可逐籠修改，已有儲存的配對優先；未重新打耳洞。原始永久 Mouse ID 另外保留。此配對僅為資料輸入預設，必須依實際小鼠確認，勿據此混養成年公鼠。</p><div class="actions"><button class="primary" onclick="applyEarDefaults(false)">套用 LFD-01／02／03 指定預設</button><button onclick="applyEarDefaults(true)">套用至所有五組（每組 01／02／03）</button></div><div id="registryTable"></div></div><div class="panel"><h2>研究比較</h2><p>主要比較：G2 vs G1（HFD 效應）；G3／G4 vs G2（DAE 在 HFD 背景下的作用與劑量比較）。加入 G5 後，可用 G1／G2／G4／G5 探討飲食 × 高劑量 DAE 的交互作用。G3 為額外低劑量組。</p><p>DAE 是整籠飲水給予，籠是重要給藥實驗單位，每組只有 3 籠層級重複；個別體重與組織結果須處理籠內相關性。沒有足夠資料時，不宣稱已達 80% 統計檢定力。</p></div>
+<div class="panel"><h2>16 週流程與動物福利</h2><p>新 Day 0（由使用者確認核准後設定） → 同步開始飲食與 DAE → 每日換水、健康觀察 → 週一／三／五秤重換料 → 每週測體重 → Week 14 GTT → Week 15 ITT → Week 16 終點採樣。</p><p>GTT：禁食 6 h、IP 葡萄糖 2 g/kg。ITT：IP 胰島素 0.75 U/kg；血糖 0／15／30／60／90／120 分鐘，依核准 SOP 監測與救援。</p><p class="notice">⚠️ 你目前的 30 隻成年公鼠已接受既有 HFD／LFD／DAE，且以 10 籠 × 3 隻飼養。本頁是「新方案」而非已核准或已執行的分籠指令。跨舊籠配對、處理中止與新 Day 0 應先經動物中心及 IACUC 核可；一週恢復不能假定洗除舊處理影響。</p></div></section>
+<section class="section" id="calculator"><h1>DAE 配水計算器</h1><p class="sub">依籠總體重、每日實際飲水量、目標劑量及配水瓶量計算。</p><div class="panel"><div class="fields"><label class="field">籠別<select id="calcCage"></select></label><label class="field">目標劑量 (mg/kg/day)<input id="calcDose" type="number" min="0" step="10" value="0"></label><label class="field">籠內總體重 (g)<input id="calcWeight" type="number" min="1" step="0.1" value="60"></label><label class="field">預估整籠日飲水量 (mL)<input id="calcDrink" type="number" min="0.1" step="0.1" value="10"></label><label class="field">每天實際配製飲水量 (mL)<input id="calcVolume" type="number" min="1" step="1" value="25"></label><label class="field">DAE 原液名目濃度 (mg/mL)<input id="calcStock" type="number" min="0.01" step="0.01" value="20"></label></div><div class="actions"><button class="primary" onclick="calculate()">計算 DAE 配置</button><button onclick="saveCalc()">將配置加入紀錄</button></div><div class="results" style="margin-top:18px"><div class="result">飲水目標濃度<b id="calcConc">—</b></div><div class="result">每瓶 DAE 原液<b id="calcStockVol">—</b></div><div class="result">每瓶補水量<b id="calcWater">—</b></div></div><p id="calcNotes" class="hint"></p><p class="notice">20 mg/mL 是由粉末投入量推算的名目濃度，未必等於實際萃取固形物濃度；若存量不足、攝水下降、沉澱或動物異常，請依 SOP 調整並記錄。</p></div><div class="panel"><h2>最近配製紀錄</h2><div id="calcHistory"></div></div></section>
+<section class="section" id="daily"><h1>飲水量／採食量</h1><p class="sub">每日換水；週一、三、五換料。自動找到同籠上一次的「換上新飼料／水瓶重量」，不用記住前次數字。</p>
+<div class="panel"><div class="fields"><label class="field">紀錄日期<input id="dailyDate" type="date"></label><label class="field">籠號<select id="dailyCage"></select></label></div>
+<div class="grid2">
+<div class="measure-box"><h2>💧 每日飲水</h2><div class="previous-value" id="waterPrevious">選擇日期及籠號後顯示上次換水重量</div>
+<div class="fields narrow"><label class="field">今天換水前，水瓶剩餘重量 (g)<input id="waterFinal" type="number" step="0.1" min="0" placeholder="今日實測"></label><label class="field">今天換上水瓶的重量 (g)<input id="waterRefill" type="number" step="0.1" min="0" placeholder="明天自動帶入"></label><label class="field">滲漏／蒸散估計 (g)<input id="waterLoss" type="number" step="0.1" min="0" placeholder="無法確認可留空"></label><label class="field">直接量得飲水量 (mL)（選填）<input id="waterDirect" type="number" step="0.1" min="0" placeholder="有直接量測才填"></label></div>
+<p class="hint">每日飲水量 ≈ 前次換上水瓶重量 − 今天剩餘重量 − 非飲用損失（1 g≈1 mL，須考慮瓶重變化與漏水）。直接量測值優先。若跨越多日會標示測量間隔，不當作單日飲水量。</p>
+<div class="computed-line" id="waterPreview">飲水量：—</div></div>
+<div class="measure-box"><h2>🌾 週一／三／五採食</h2><div class="previous-value" id="foodPrevious">選擇日期及籠號後顯示上次補充飼料重量</div>
+<div class="fields narrow"><label class="field">今天換料前，剩餘飼料 (g)<input id="foodFinal" type="number" step="0.1" min="0" placeholder="今日實測"></label><label class="field">今天換上的新飼料總重量 (g)<input id="foodRefill" type="number" step="0.1" min="0" placeholder="下次自動帶入"></label><label class="field">回收掉落飼料 (g)<input id="foodSpill" type="number" step="0.1" min="0" placeholder="未量測可留空"></label></div>
+<p class="hint">本次採食量 ≈ 上次換上的新飼料重量 − 今日剩餘飼料 − 今日回收掉落量。先輸入今天換上的重量即可建立「第一次基準」；不可將缺測填成 0。</p>
+<div class="computed-line" id="foodPreview">採食量：—</div></div></div>
+<label class="field" style="margin-top:18px">備註<textarea id="dailyNote" placeholder="例：週五換料 60g；週一回收剩餘 42g、掉落 1g；水瓶滲漏、換料異常等"></textarea></label>
+<div class="actions"><button class="primary" onclick="addDaily()">儲存本次飲水／採食紀錄</button><button onclick="resetDailyInputs()">清空本次輸入</button></div>
+<p class="notice">提醒：若首次使用，先登錄當天「新水瓶重量／新飼料重量」，下一次就能自動計算。每籠每日只保留一筆此類紀錄；相同日期再次儲存會要求確認覆蓋。補充重量指換上之後的<b>總重量</b>，不是額外加了幾克。</p>
+</div><div class="panel"><h2>飲水與採食紀錄</h2><div id="dailyTable"></div></div></section>
+<section class="section" id="weight"><h1>個別小鼠體重</h1><p class="sub">每籠必須先在「實驗設計 → 15 籠／耳號配對設定」選擇（00、01）、（00、10）或（01、10），未設定的籠不顯示 Mouse ID。選單保留現有耳號，並顯示可選填的原始永久 Mouse ID；不重新打洞。</p><div class="panel"><div class="fields"><label class="field">日期<input id="weightDate" type="date"></label><label class="field">Mouse ID<select id="weightMouse"></select></label><label class="field">體重 (g)<input id="weightValue" type="number" min="1" step="0.1" placeholder="例如 31.5"></label><label class="field full">備註<input id="weightNote" type="text" placeholder="例如重新測量、健康狀況"></label></div><div class="actions"><button class="primary" onclick="addWeight()">新增體重紀錄</button></div></div><div class="panel"><h2>體重清單</h2><div id="weightTable"></div></div></section>
+<section class="section" id="charts"><h1>📈 每週自動折線圖</h1><p class="sub">每次儲存、同步或修改實驗 Day 0 後，會依照真實測量資料自動重算。不補 0、不使用示範數據。</p><div class="panel"><div class="fields"><label class="field">顯示資料<select id="chartMetric" onchange="renderCharts()"><option value="weight">體重（g／隻）</option><option value="water">飲水量（mL／籠／天）</option><option value="food">採食量（g／籠／天）</option></select></label><label class="field">顯示範圍<select id="chartScope" onchange="renderCharts()"><option value="groups">五組平均趨勢</option><option value="cages">各籠趨勢（最多 15 線）</option></select></label></div><div id="weeklyChart" class="weekly-chart" aria-live="polite"></div><p id="chartFootnote" class="hint"></p></div><div class="panel"><h2>各組每週彙整表</h2><p class="hint">體重：同隻鼠同週取最後一次有效測量後，計算組平均；飲水／採食：依觀察涵蓋日期攤分到各日，先計算各籠日均，再取組內有效籠平均。缺資料留白，並顯示有效鼠／籠數。跨週的 2–3 天攝食量依天數等比例分攤，屬估計。</p><div class="actions"><button onclick="downloadWeeklyCSV()">下載每週統計 CSV</button></div><div id="weeklyTable"></div></div></section><section class="section" id="health"><h1>健康與日常觀察</h1><p class="sub">以個別小鼠記錄身體狀況與異常事件，可登錄正常觀察及必要處置。</p><div class="panel"><div class="fields"><label class="field">日期<input id="healthDate" type="date"></label><label class="field">Mouse ID<select id="healthMouse"></select></label><label class="field">健康評分<select id="healthGrade"><option value="正常">正常</option><option value="需注意">需注意</option><option value="異常">異常</option><option value="需立即通報">需立即通報</option></select></label><label class="field">活動力<select id="healthActivity"><option>正常</option><option>下降</option><option>異常</option></select></label><label class="field">外觀／毛髮<select id="healthCoat"><option>正常</option><option>粗亂</option><option>其他異常</option></select></label><label class="field">傷口／打鬥<select id="healthInjury"><option>無</option><option>疑似</option><option>有</option></select></label><label class="field full">觀察與後續處理<textarea id="healthNote" placeholder="症狀、通報人員、處置、後續追蹤…"></textarea></label></div><div class="actions"><button class="primary" onclick="addHealth()">新增健康觀察</button></div></div><div class="panel"><h2>健康紀錄清單</h2><div id="healthTable"></div></div></section>
+<section class="section" id="tests"><h1>GTT／ITT 與採樣</h1><div class="panel"><h2>代謝測試資料</h2><div class="fields"><label class="field">測試<select id="testKind"><option>GTT</option><option>ITT</option></select></label><label class="field">測試日期<input id="testDate" type="date"></label><label class="field">Mouse ID<select id="testMouse"></select></label><label class="field">0 min (mg/dL)<input id="glucose0" type="number" min="0"></label><label class="field">15 min<input id="glucose15" type="number" min="0"></label><label class="field">30 min<input id="glucose30" type="number" min="0"></label><label class="field">60 min<input id="glucose60" type="number" min="0"></label><label class="field">90 min<input id="glucose90" type="number" min="0"></label><label class="field">120 min<input id="glucose120" type="number" min="0"></label><label class="field full">備註<input id="testNote" placeholder="測試中止、救援、缺值、特殊狀況"></label></div><div class="actions"><button class="primary" onclick="addTest()">新增血糖紀錄</button></div><p class="hint">AUC 使用梯形法計算，僅在全部 6 個時間點皆有資料時產生；異常／中止記錄保留原始資料。血糖設備：CONTOUR PLUS。</p></div><div class="panel"><h2>測試清單</h2><div id="testTable"></div></div><div class="panel"><h2>終點採樣登錄</h2><div class="fields"><label class="field">日期<input id="sampleDate" type="date"></label><label class="field">Mouse ID<select id="sampleMouse"></select></label><label class="field">組織<select id="sampleTissue"><option>iWAT</option><option>eWAT</option><option>iBAT / lBAT</option><option>Liver</option><option>Pancreas</option><option>Soleus muscle</option><option>Blood</option><option>Other</option></select></label><label class="field">組織重量 (mg)<input id="sampleMass" type="number" min="0" step="0.1"></label><label class="field">保存位置<input id="sampleStorage" placeholder="例如 −80°C Box A2"></label><label class="field">用途<input id="samplePurpose" placeholder="WB／組織切片／生化"></label></div><div class="actions"><button class="primary" onclick="addSample()">新增採樣紀錄</button></div><div id="sampleTable" style="margin-top:14px"></div></div></section>
+<section class="section" id="export"><h1>匯出／備份</h1><p>可輸出 Excel 相容的 CSV 資料表（各資料類型分別下載），也可使用下方的 <b>Excel .xlsx 整合匯出</b>，將全部紀錄做成一份多工作表檔案。</p><div class="panel"><h2>匯出資料</h2><div class="actions"><button class="primary" onclick="exportXLSX()">匯出完整 Excel (.xlsx)</button><button onclick="exportAllCSV()">下載所有 CSV</button><button onclick="exportJSON()">備份 JSON</button><button onclick="document.getElementById('jsonImport').click()">匯入 JSON 備份</button><input id="jsonImport" type="file" accept=".json,application/json" style="display:none" onchange="importJSON(this)"></div><p class="hint">Excel .xlsx 匯出以網路載入 SheetJS 函式庫；若目前離線無法載入，可先匯出 CSV（Excel 可開啟），或使用 JSON 備份全部資料。本版本以公開共用資料表連接 Supabase 進行雲端存檔，請確認首頁顯示已同步；離線時務必備份 JSON。</p></div><div class="panel"><h2>資料管理</h2><p id="storageInfo"></p><div class="actions"><button class="danger" onclick="clearData()">清除本機所有紀錄</button></div><p class="notice">公開共用模式會自動同步不同裝置的資料。雲端不可連線時，資料可能尚未儲存；請確認首頁的同步狀態，並定期備份 JSON／Excel。</p></div></section>
+<p class="foot">研究用途的紀錄模板，請依實際 IACUC 核准與實驗室 SOP 執行。DAE 攝取為整籠估算值；數據未經測量請留白。</p></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='hfd_dae_five_groups_plan_v1'; const init=()=>({cohort:'five_group_15_cages_v1',settings:{birth:'2026-07-20',start:'',weeks:16},daily:[],weight:[],health:[],tests:[],samples:[],mix:[]});let db;try{db=JSON.parse(localStorage.getItem(KEY))||init()}catch(e){db=init()};for(const key of Object.keys(init()))if(!(key in db))db[key]=init()[key];
+const cageDefs=[
+ {code:'G1',label:'LFD＋水',diet:'LFD',dose:0,prefix:'LFD'},
+ {code:'G2',label:'HFD＋水',diet:'HFD',dose:0,prefix:'HFD'},
+ {code:'G3',label:'HFD＋DAE 100',diet:'HFD',dose:100,prefix:'Low-Dose-DAE'},
+ {code:'G4',label:'HFD＋DAE 200',diet:'HFD',dose:200,prefix:'High-Dose-DAE'},
+ {code:'G5',label:'LFD＋DAE 200',diet:'LFD',dose:200,prefix:'LFD-High-Dose-DAE'}
+];
+const cages=cageDefs.flatMap(group=>[1,2,3].map(n=>group.prefix+'-'+String(n).padStart(2,'0')));
+const cageGroup=c=>Math.floor(cages.indexOf(c)/3)+1;
+const earPairs=[['00','01'],['00','10'],['01','10']];
+const earLabels={'00':'無打洞','01':'左耳打洞','10':'右耳打洞'};
+let mouseList=[];
+function getEarPair(c){const raw=db.settings.earPairs?.[c];if(raw!==undefined)return earPairs.some(p=>p.join(',')===raw)?raw.split(','):[];const suffix=Number(c.match(/-(\d{2})$/)?.[1]);return [1,2,3].includes(suffix)?[...earPairs[suffix-1]]:[]}
+function originalMouseId(c,code){return db.settings.originalMouseIds?.[c+'-'+code]||''}
+function rebuildMouseList(){mouseList=cages.flatMap(c=>getEarPair(c).map(code=>({id:c+'-'+code,cage:c,group:'G'+cageGroup(c),earCode:code,earMark:earLabels[code],originalId:originalMouseId(c,code),name:c+'-'+code+'（'+earLabels[code]+(originalMouseId(c,code)?'｜原ID '+originalMouseId(c,code):'')+'）'})))}
+function savedMouseData(c,code){const id=c+'-'+code;return ['weight','health','tests','samples'].some(cat=>db[cat].some(row=>row.mouse===id))}
+function setEarPair(c,newValue){if(!earPairs.some(p=>p.join(',')===newValue))return;
+ const old=getEarPair(c);const next=newValue.split(',');const removed=old.filter(x=>!next.includes(x));
+ if(removed.some(code=>savedMouseData(c,code))&&!confirm('此籠已有被移除耳號的實驗紀錄。變更後歷史紀錄仍會保留，但該耳號不再出現在新增紀錄選單。確定更改？')){renderTables();return}
+ db.settings.earPairs={...(db.settings.earPairs||{}),[c]:newValue};save();refreshMouseControls();renderTables();
+}
+function applyEarDefaults(allGroups){
+ const targets=allGroups?cages:cages.filter(c=>c.startsWith('LFD-') && /-0[123]$/.test(c));
+ const changes=targets.filter(c=>getEarPair(c).join(',')!==earPairs[Number(c.slice(-2))-1].join(','));
+ if(!changes.length)return alert('指定籠號目前已符合預設，無須調整。');
+ const affected=changes.filter(c=>getEarPair(c).some(code=>savedMouseData(c,code)));
+ if(!confirm(`即將更新 ${changes.length} 籠耳號配對。${affected.length?'其中 '+affected.length+' 籠已有個體實驗紀錄，舊紀錄會保留但可能不再出現在新選單。':''}請先確認這些配對符合實際耳洞，確定套用嗎？`))return;
+ db.settings.earPairs={...(db.settings.earPairs||{})};
+ for(const c of changes)db.settings.earPairs[c]=earPairs[Number(c.slice(-2))-1].join(',');
+ save();refreshMouseControls();renderTables();
+}
+function setOriginalMouseId(c,code,newValue){const id=c+'-'+code; db.settings.originalMouseIds={...(db.settings.originalMouseIds||{}),[id]:newValue.trim()}; save();refreshMouseControls()}
+function refreshMouseControls(){rebuildMouseList();for(const id of ['weightMouse','healthMouse','testMouse','sampleMouse']){const old=v(id);opts(id,mouseList,mouseList.some(m=>m.id===old)?old:null)}}
+// 不變更舊耳號、不重新打洞；原始 Mouse ID 另外保存，不覆蓋過去的實驗紀錄。
+function normalizeCageIds(data){return data}
+const sections=[['dashboard','首頁總覽'],['design','實驗設計'],['calculator','DAE 計算'],['daily','每日紀錄'],['weight','體重紀錄'],['charts','📈 每週圖表'],['health','健康觀察'],['tests','GTT／ITT／採樣'],['export','Excel 匯出']];
+function renderNav(){for(const el of ['desktopNav','mobileNav'])document.getElementById(el).innerHTML=sections.map(([k,v])=>`<button type="button" data-section="${k}" onclick="go('${k}')">${v}</button>`).join('');go('dashboard')};function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===id));window.scrollTo({top:0,behavior:'instant'})};function save(){if(!cloudReady){alert('雲端未連接，這筆資料只儲存在目前瀏覽器。請先完成 Supabase SQL 設定，再重試或匯出 JSON。');localStorage.setItem(KEY,JSON.stringify(db));updateInfo();return}localStorage.setItem(KEY,JSON.stringify(db));updateInfo();cloudDirty=true;cloudQueueSave()};function v(id){return document.getElementById(id).value};function set(id,x){document.getElementById(id).value=x};function num(id){const x=v(id);return x===''?null:Number(x)};function iso(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};function parse(s){return new Date(s+'T12:00:00')};function plus(s,n){const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};function diff(a,b){return Math.round((parse(a)-parse(b))/86400000)};function fmt(n,d=2){return Number.isFinite(n)?n.toFixed(d):'—'};function today(){return iso(new Date())};function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};function refreshDates(){const st=db.settings;const age=diff(today(),st.birth);const day=st.start?diff(today(),st.start):null;document.getElementById('age').textContent=age<0?'尚未出生':`${Math.floor(age/7)}週${age%7}天`;document.getElementById('progress').textContent=day===null?'尚未設定 Day 0':day<0?'未開始':day>=7*st.weeks?'已結束':`第${Math.floor(day/7)+1}週`;document.getElementById('dayCounter').textContent=day===null?'待確認':day<0?'尚未開始':'Day '+day;document.getElementById('remaining').textContent=day===null?'待設定':day>=st.weeks*7?'已屆期':`${st.weeks*7-day} 天`;if(day===null){document.getElementById('dateDetails').textContent='新實驗 Day 0 尚未設定。請在核准新設計後填入起始日期。';document.getElementById('milestones').textContent='尚未設定開始日期';return;}document.getElementById('dateDetails').textContent=`今天：${today()} ｜ Week 14：${plus(st.start,91)}–${plus(st.start,97)} ｜ Week 15：${plus(st.start,98)}–${plus(st.start,104)} ｜ Day 112：${plus(st.start,st.weeks*7)}`;document.getElementById('milestones').innerHTML=`<div class="tablewrap"><table><thead><tr><th>事件</th><th>日期</th><th>備註</th></tr></thead><tbody>${[['Day 0',st.start,'開始飲食與 DAE'],['Week 14 GTT',`${plus(st.start,91)} 至 ${plus(st.start,97)}`,'6 h 禁食，依核准 SOP'],['Week 15 ITT',`${plus(st.start,98)} 至 ${plus(st.start,104)}`,'低血糖監測／救援'],['Day '+st.weeks*7,plus(st.start,st.weeks*7),'終點採樣']].map(r=>'<tr>'+r.map((c,i)=>`<td data-label="${['事件','日期','備註'][i]}">${safe(c)}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`}
+function saveSettings(){const birth=v('birth'),start=v('start'),weeks=num('weeks');if(!birth||!weeks)return alert('請填寫出生日期及週數');db.settings={...db.settings,birth,start,weeks};save();refreshDates();renderCharts();alert('已儲存實驗設定')};function opts(el,arr,selected){document.getElementById(el).innerHTML=(arr.length?'':'<option value="">請先在實驗設計設定耳號配對</option>')+arr.map(x=>`<option value="${safe(x.id??x)}">${safe(x.name??x.id??x)}</option>`).join('');if(selected)set(el,selected)}
+let lastCalc=null;function calculate(){let dose=num('calcDose'),weight=num('calcWeight'),drink=num('calcDrink'),vol=num('calcVolume'),stock=num('calcStock');if([dose,weight,drink,vol,stock].some(x=>x===null||!Number.isFinite(x))||weight<=0||drink<=0||vol<=0||stock<=0||dose<0){alert('請輸入有效的正數');return null}let conc=dose*(weight/1000)/drink,stockVol=conc*vol/stock,water=vol-stockVol;document.getElementById('calcConc').textContent=fmt(conc,3)+' mg/mL';document.getElementById('calcStockVol').textContent=fmt(stockVol,2)+' mL';document.getElementById('calcWater').textContent=water>=0?fmt(water,2)+' mL':'無法配置';document.getElementById('calcNotes').textContent=water<0?'原液濃度不足以製備此配置，需重新設計或增加原液濃度。':'這是整籠目標混水濃度，需依攝水與體重更新。';lastCalc={date:today(),cage:v('calcCage'),dose,weight,drink,vol,stock,conc,stockVol,water};return lastCalc};function saveCalc(){const x=calculate();if(!x||x.water<0)return;db.mix.push(x);save();renderTables();alert('已儲存配水紀錄')}
+// 依日期尋找該籠「之前」最近一次補充量；不取未來值或同日舊紀錄。
+function previousRefill(cage,date,field){
+  const prior=db.daily.filter(r=>r.cage===cage&&r.date<date&&Number.isFinite(Number(r[field]))&&r[field]!==null&&Number(r[field])>=0)
+    .sort((a,b)=>b.date.localeCompare(a.date));
+  if(prior.length)return {date:prior[0].date,weight:Number(prior[0][field])};
+  // 舊紀錄只包含初重，則以當天初重作為初次基準（不跨越較晚紀錄）。
+  return null;
+}
+function baselineText(label,item){return item?`前次 ${label}：${fmt(item.weight,1)} g（${item.date}）`:`尚無前次 ${label}；今天先輸入新重量，建立基準`}
+function dailyPreview(){
+  const date=v('dailyDate'),cage=v('dailyCage');if(!date||!cage)return;
+  const fw=previousRefill(cage,date,'foodRefill'),ww=previousRefill(cage,date,'waterRefill');
+  document.getElementById('foodPrevious').textContent=baselineText('換上新飼料總重量',fw);
+  document.getElementById('waterPrevious').textContent=baselineText('換上水瓶重量',ww);
+  const fEnd=num('foodFinal'),fSpill=num('foodSpill'),wEnd=num('waterFinal'),wLoss=num('waterLoss'),wDirect=num('waterDirect');
+  const fd=fw?diff(date,fw.date):null,wd=ww?diff(date,ww.date):null;
+  const food=(fw&&fEnd!==null)?fw.weight-fEnd-(fSpill??0):null;
+  const water=wDirect!==null?wDirect:(ww&&wEnd!==null?ww.weight-wEnd-(wLoss??0):null);
+  document.getElementById('foodPreview').textContent=food===null?'採食量：—（需要前次補充重量及今日末重）':`採食量：${fmt(food,2)} g／${fd} 天；日均 ${fmt(food/fd,2)} g/天${food<0?' ⚠️ 負值，請檢查':''}`;
+  document.getElementById('waterPreview').textContent=water===null?'飲水量：—（需要前次換水重量及今日末重，或直接量測）':`飲水量：${fmt(water,2)} mL${wDirect!==null?'（直接量測）':`／${wd} 天`}${water<0?' ⚠️ 負值，請檢查':''}${wDirect===null&&wd!==1?' ⚠️ 非單日間隔':''}`;
+}
+function recalculateCageDaily(cage){
+  const rows=db.daily.filter(r=>r.cage===cage).sort((a,b)=>a.date.localeCompare(b.date));
+  let waterBase=null,foodBase=null;
+  for(const r of rows){
+    // 舊版資料無 refill 欄位，原值保留不更動；不推定其為換上重量。
+    if(!('waterRefill' in r) && !('foodRefill' in r))continue;
+    r.waterInitial=waterBase?.weight??null;
+    r.waterBaselineDate=waterBase?.date??null;
+    r.waterDays=waterBase?diff(r.date,waterBase.date):null;
+    r.waterMl=r.waterDirect!==null&&r.waterDirect!==undefined?r.waterDirect:
+      (waterBase&&r.waterFinal!==null&&r.waterFinal!==undefined?waterBase.weight-r.waterFinal-(r.waterLoss??0):null);
+    r.foodInitial=foodBase?.weight??null;
+    r.foodBaselineDate=foodBase?.date??null;
+    r.foodDays=foodBase?diff(r.date,foodBase.date):null;
+    r.foodG=foodBase&&r.foodFinal!==null&&r.foodFinal!==undefined?foodBase.weight-r.foodFinal-(r.foodSpill??0):null;
+    r.foodPerDay=r.foodG!==null&&r.foodDays>0?r.foodG/r.foodDays:null;
+    if(r.waterRefill!==null&&r.waterRefill!==undefined)waterBase={date:r.date,weight:r.waterRefill};
+    if(r.foodRefill!==null&&r.foodRefill!==undefined)foodBase={date:r.date,weight:r.foodRefill};
+  }
+}
+function resetDailyInputs(){for(const id of ['waterFinal','waterRefill','waterLoss','waterDirect','foodFinal','foodRefill','foodSpill','dailyNote'])set(id,'');dailyPreview()}
+function addDaily(){
+  const date=v('dailyDate'),cage=v('dailyCage');if(!date||!cage)return alert('請先選擇日期與籠號');
+  const ww=previousRefill(cage,date,'waterRefill'),fw=previousRefill(cage,date,'foodRefill');
+  const row={date,cage,waterInitial:ww?.weight??null,waterBaselineDate:ww?.date??null,waterFinal:num('waterFinal'),waterRefill:num('waterRefill'),waterLoss:num('waterLoss'),waterDirect:num('waterDirect'),foodInitial:fw?.weight??null,foodBaselineDate:fw?.date??null,foodFinal:num('foodFinal'),foodRefill:num('foodRefill'),foodSpill:num('foodSpill'),note:v('dailyNote')};
+  const measured=['waterFinal','waterRefill','waterLoss','waterDirect','foodFinal','foodRefill','foodSpill'].some(k=>row[k]!==null);
+  if(!measured && !row.note.trim())return alert('請至少輸入一項實測或換上重量');
+  for(const k of ['waterFinal','waterRefill','waterLoss','waterDirect','foodFinal','foodRefill','foodSpill'])if(row[k]!==null && (!Number.isFinite(row[k]) || row[k]<0))return alert('重量與攝取量不可為負數');
+  if(row.waterFinal!==null && !ww && row.waterDirect===null)return alert('尚無前次換水重量；請先建立基準，或輸入直接量測飲水量');
+  if(row.foodFinal!==null && !fw)return alert('尚無前次換料重量；請先登錄第一筆「換上新飼料總重量」');
+  if(row.waterFinal!==null && ww){row.waterDays=diff(date,ww.date);row.waterMl=row.waterDirect!==null?row.waterDirect:ww.weight-row.waterFinal-(row.waterLoss??0)}
+  else {row.waterDays=ww?diff(date,ww.date):null;row.waterMl=row.waterDirect}
+  row.foodDays=fw?diff(date,fw.date):null;
+  row.foodG=(row.foodFinal!==null&&fw)?fw.weight-row.foodFinal-(row.foodSpill??0):null;
+  row.foodPerDay=row.foodG!==null && row.foodDays>0?row.foodG/row.foodDays:null;
+  if((row.waterMl!==null && row.waterMl<0)||(row.foodG!==null && row.foodG<0))return alert('計算結果為負，請檢查前次換上重量、今日剩餘與掉落量');
+  if(row.foodFinal!==null && row.foodSpill===null && !confirm('未填「掉落飼料回收量」，採食量可能高估。仍要以未扣除掉落量的數值儲存嗎？'))return;
+  if(row.waterFinal!==null && row.waterDirect===null && row.waterDays!==1 && !confirm(`水瓶資料相隔 ${row.waterDays} 天，不能當成一天飲水量。確定儲存為整段期間飲水量？`))return;
+  const idx=db.daily.findIndex(r=>r.cage===cage&&r.date===date);
+  if(idx>=0){
+    if(!confirm('此籠同一天已有紀錄。本次新輸入欄位會更新原紀錄；未填的新欄位將沿用舊值。確定更新嗎？'))return;
+    const old=db.daily[idx];
+    const fields=['waterFinal','waterRefill','waterLoss','waterDirect','foodFinal','foodRefill','foodSpill'];
+    for(const field of fields)if(row[field]===null&&old[field]!==undefined)row[field]=old[field];
+    if(!row.note.trim())row.note=old.note??'';
+    row._cloud_id=old._cloud_id;
+    db.daily[idx]=row;
+  }else db.daily.push(row);
+  // 若補登較早日期，依時間重算此籠所有新格式紀錄，避免後續基準失效。
+  recalculateCageDaily(cage);
+  save();renderTables();resetDailyInputs();alert('已儲存紀錄；下次選擇同籠與新日期時，將自動帶入本次換上的重量');
+}
+function addWeight(){if(!v('weightMouse'))return alert('請先到「實驗設計」設定該籠的實際耳號配對');const row={date:v('weightDate'),mouse:v('weightMouse'),g:num('weightValue'),note:v('weightNote')};if(!row.date||row.g===null||row.g<=0)return alert('請填寫日期及有效體重');db.weight.push(row);save();renderTables();set('weightValue','');alert('已新增體重紀錄')}
+function addHealth(){if(!v('healthMouse'))return alert('請先設定實際耳號配對');if(!v('healthDate'))return alert('請選擇日期');db.health.push({date:v('healthDate'),mouse:v('healthMouse'),grade:v('healthGrade'),activity:v('healthActivity'),coat:v('healthCoat'),injury:v('healthInjury'),note:v('healthNote')});save();renderTables();alert('已新增健康紀錄')}
+function addTest(){let row={kind:v('testKind'),date:v('testDate'),mouse:v('testMouse'),note:v('testNote')},vals=[0,15,30,60,90,120].map(t=>num('glucose'+t));if(!row.mouse)return alert('請先設定實際耳號配對');if(!row.date)return alert('請選擇日期');[0,15,30,60,90,120].forEach((t,i)=>row['min'+t]=vals[i]);row.auc=vals.every(n=>n!==null)?[15,15,30,30,30].reduce((s,g,i)=>s+g*(vals[i]+vals[i+1])/2,0):null;db.tests.push(row);save();renderTables();alert('已新增血糖紀錄')}
+function addSample(){const row={date:v('sampleDate'),mouse:v('sampleMouse'),tissue:v('sampleTissue'),mass:num('sampleMass'),storage:v('sampleStorage'),purpose:v('samplePurpose')};if(!row.mouse)return alert('請先設定實際耳號配對');if(!row.date)return alert('請選擇日期');db.samples.push(row);save();renderTables();alert('已新增採樣紀錄')}
+function makeTable(id,keys,labels,collection){const rows=db[collection];const head='<thead><tr>'+labels.map(x=>'<th>'+safe(x)+'</th>').join('')+'<th>操作</th></tr></thead>';const body='<tbody>'+rows.slice(-80).map((r,j)=>{const originalIndex=Math.max(0,rows.length-80)+j;return '<tr>'+keys.map((k,i)=>`<td data-label="${safe(labels[i])}">${safe(r[k]===null||r[k]===undefined?'':r[k])}</td>`).join('')+`<td data-label="操作"><button class="danger" onclick="removeRow('${collection}',${originalIndex})">刪除</button></td></tr>`}).join('')+'</tbody>';document.getElementById(id).innerHTML=rows.length?`<p class="hint">共有 ${rows.length} 筆；畫面最多顯示最近 80 筆，匯出包含全部。</p><div class="tablewrap"><table>${head}${body}</table></div>`:'<p class="hint">目前尚無紀錄。</p>'}
+function removeRow(c,i){if(!confirm('確定刪除這筆紀錄？'))return;const cage=db[c][i]?.cage;db[c].splice(i,1);if(c==='daily'&&cage)recalculateCageDaily(cage);save();renderTables();dailyPreview()};function renderTables(){const reg=document.getElementById('registryTable');if(reg)reg.innerHTML='<p class="notice" style="background:#eff6ff;border-left-color:#2563eb">每組的 01／02／03 籠分別預設為 00＋01、00＋10、01＋10。已有儲存配對優先，仍請核對實際耳號並填原始 ID。可在下方修改每籠配對。</p><div class="tablewrap"><table><thead><tr><th>組別</th><th>籠號</th><th>耳號配對（選擇）</th><th>第一隻／原始 Mouse ID</th><th>第二隻／原始 Mouse ID</th></tr></thead><tbody>'+cages.map(c=>{
+ const pair=getEarPair(c);const selector='<select aria-label="'+safe(c)+' 耳號配對" onchange="setEarPair('+JSON.stringify(c)+',this.value)" style="font-weight:800;border:2px solid '+(pair.length?'#65a30d':'#d97706')+';background:'+(pair.length?'#f7fee7':'#fff7ed')+'"><option value="" '+(!pair.length?'selected':'')+' disabled>⚠ 尚未確認耳號（請選擇）</option>'+earPairs.map(p=>'<option value="'+p.join(',')+'" '+(p.join(',')===pair.join(',')?'selected':'')+'>'+p[0]+'（'+earLabels[p[0]]+'）＋'+p[1]+'（'+earLabels[p[1]]+'）</option>').join('')+'</select>';
+ const mouseCell=code=>'<strong>'+safe(c+'-'+code)+'</strong><br><small>'+earLabels[code]+'</small><br><input aria-label="原始 Mouse ID '+safe(c+'-'+code)+'" placeholder="原 Mouse ID，例如 C01-'+code+'" value="'+safe(originalMouseId(c,code))+'" onchange="setOriginalMouseId('+JSON.stringify(c)+','+JSON.stringify(code)+',this.value)">';
+ return `<tr><td data-label="組別">G${cageGroup(c)}</td><td data-label="籠號"><strong>${safe(c)}</strong></td><td data-label="耳號配對">${selector}</td><td data-label="第一隻">${pair.length?mouseCell(pair[0]):'<span style="color:#b45309">待設定耳號</span>'}</td><td data-label="第二隻">${pair.length?mouseCell(pair[1]):'<span style="color:#b45309">待設定耳號</span>'}</td></tr>`
+ }).join('')+'</tbody></table></div>';makeTable('dailyTable',['date','cage','waterInitial','waterFinal','waterRefill','waterMl','waterDays','foodInitial','foodFinal','foodRefill','foodG','foodDays','foodPerDay','note'],['日期','籠','上次水瓶 g','剩餘水瓶 g','本次新水瓶 g','飲水 mL','水間隔天','上次飼料 g','剩餘飼料 g','本次新飼料 g','採食 g','飼料間隔天','日均採食 g','備註'],'daily');makeTable('weightTable',['date','mouse','g','note'],['日期','Mouse ID','體重 g','備註'],'weight');makeTable('healthTable',['date','mouse','grade','activity','injury','note'],['日期','Mouse ID','健康','活動','傷口','觀察'],'health');makeTable('testTable',['kind','date','mouse','min0','min15','min30','min60','min90','min120','auc'],['測試','日期','ID','0','15','30','60','90','120','AUC'],'tests');makeTable('sampleTable',['date','mouse','tissue','mass','storage','purpose'],['日期','ID','組織','重量 mg','保存位置','用途'],'samples');makeTable('calcHistory',['date','cage','dose','conc','stockVol','vol'],['日期','籠','mg/kg/day','mg/mL','原液 mL','總水量 mL'],'mix');updateInfo();renderCharts();renderDailySummary()}
+function updateInfo(){if(!document.getElementById('storageInfo'))return;const count=['daily','weight','health','tests','samples','mix'].reduce((s,k)=>s+db[k].length,0);document.getElementById('storageInfo').textContent=`已儲存 ${count} 筆紀錄｜每日 ${db.daily.length}、體重 ${db.weight.length}、健康 ${db.health.length}、GTT/ITT ${db.tests.length}、採樣 ${db.samples.length}、配水 ${db.mix.length}。`}
+
+// Dashboard daily summaries: allocate an interval measurement evenly only for display,
+// clearly mark it as an estimate. Raw cage measurements remain unchanged in db.daily.
+function dailyIntakeMap(){
+ const map=new Map(),ordered=[...db.daily].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ for(const row of ordered){
+  if(!cages.includes(row.cage)||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(row.date||''))continue;
+  for(const spec of [{metric:'water',amount:'waterMl',days:'waterDays',baseline:'waterBaselineDate'},{metric:'food',amount:'foodG',days:'foodDays',baseline:'foodBaselineDate'}]){
+   if(!validMeasured(row[spec.amount]))continue;
+   let days=Number(row[spec.days]);
+   if(!(Number.isInteger(days)&&days>=1&&days<=31)){
+    if(spec.metric==='water'&&validMeasured(row.waterDirect)&&!row[spec.baseline])days=1;
+    else continue;
+   }
+   const begin=row[spec.baseline]||plus(row.date,-days);
+   if(diff(row.date,begin)!==days)continue;
+   const measured=Number(row[spec.amount]);
+   for(let i=1;i<=days;i++){
+    const date=plus(begin,i),key=date+'|'+row.cage;
+    if(!map.has(key))map.set(key,{date,cage:row.cage,water:null,food:null,waterEstimated:false,foodEstimated:false,waterDays:null,foodDays:null});
+    const entry=map.get(key);
+    // The original measurement is a period total; do not invent daily precision.
+    entry[spec.metric]=measured/days;
+    entry[spec.metric+'Estimated']=days>1;
+    entry[spec.metric+'Days']=days;
+   }
+  }
+ }
+ return map;
+}
+function dailySummaryRows(){
+ const selected=document.getElementById('dailySummaryDate')?.value||today();
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(selected))return [];
+ const mode=document.getElementById('dailySummaryMode')?.value||'seven';
+ const map=dailyIntakeMap(),days=mode==='one'?1:7,rows=[];
+ for(let offset=0;offset<days;offset++){
+  const date=plus(selected,-offset);
+  for(const cage of cages){
+   const entry=map.get(date+'|'+cage)||{};
+   rows.push({date,cage,group:cageDefs[cageGroup(cage)-1].label,water:entry.water??null,food:entry.food??null,waterEstimated:!!entry.waterEstimated,foodEstimated:!!entry.foodEstimated,waterDays:entry.waterDays??null,foodDays:entry.foodDays??null});
+  }
+ }
+ return rows;
+}
+function renderDailySummary(){
+ const el=document.getElementById('dashboardDailyTable');if(!el)return;
+ const rows=dailySummaryRows(),withWater=rows.filter(r=>r.water!==null).length,withFood=rows.filter(r=>r.food!==null).length;
+ const meta=document.getElementById('dailySummaryMeta');
+ if(meta)meta.textContent=`顯示 ${rows.length} 格（${document.getElementById('dailySummaryMode')?.value==='one'?'單日':'7 天'} × 15 籠）；飲水有數值 ${withWater} 格、採食有數值 ${withFood} 格。≈ 為跨日平均估計；— 為缺測。`;
+ const nums=(v,estimated,unit)=>v===null?'—':(estimated?'≈ ':'')+fmt(v,2)+' '+unit;
+ el.innerHTML='<div class="tablewrap"><table class="daily-summary-table"><thead><tr><th>日期</th><th>組別</th><th>籠號</th><th>飲水量 (mL／籠／日)</th><th>採食量 (g／籠／日)</th></tr></thead><tbody>'+rows.map(r=>`<tr><td data-label="日期">${safe(r.date)}</td><td data-label="組別">${safe(r.group)}</td><td data-label="籠號">${safe(r.cage)}</td><td data-label="飲水量 (mL／籠／日)">${nums(r.water,r.waterEstimated,'mL')}</td><td data-label="採食量 (g／籠／日)">${nums(r.food,r.foodEstimated,'g')}</td></tr>`).join('')+'</tbody></table></div>';
+}
+function downloadDailySummaryCSV(){const rows=dailySummaryRows().map(r=>({date:r.date,group:r.group,cage:r.cage,water_mL_per_cage_day:r.water,water_is_interval_estimate:r.waterEstimated,water_interval_days:r.waterDays,food_g_per_cage_day:r.food,food_is_interval_estimate:r.foodEstimated,food_interval_days:r.foodDays}));dl(new Blob([serializeCSV(rows)],{type:'text/csv;charset=utf-8'}),'HFD_DAE_daily_summary_'+today()+'.csv')}
+
+// Weekly summaries. Day 0–6 = Week 1. Missing data are not zeros.
+const GROUP_COLORS=['#1769aa','#dc6a29','#289165','#8a59ad','#cf4d7b'];
+const CAGE_COLORS=['#1769aa','#4986bd','#7ca7d0','#d26527','#ec914e','#f5b67b','#26846c','#50a68c','#91c7b3','#7446a0','#9873bb','#b9a3d0','#b44170','#d77f9b','#e6b0c4'];
+function weekFor(date){if(!db.settings.start||!/^\d{4}-\d\d-\d\d$/.test(date||''))return null;const d=diff(date,db.settings.start);return d>=0&&d<Number(db.settings.weeks||16)*7?Math.floor(d/7)+1:null}
+function validMeasured(x){return x!==null&&x!==undefined&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0}
+function weeklySummary(){
+ const st=db.settings.start, weeks=Number(db.settings.weeks||16), grouped=new Map();
+ const stats=(metric,week,group,cage)=>{const k=[metric,week,group,cage].join('|');if(!grouped.has(k))grouped.set(k,{values:[],covered:new Set()});return grouped.get(k)};
+ // Weight: take the latest valid individual reading during each experiment week.
+ const latest=new Map();
+ for(const r of db.weight){const w=weekFor(r.date),mass=Number(r.g);if(!w||!validMeasured(r.g)||mass<=0)continue;const cage=cages.find(c=>String(r.mouse||'').startsWith(c+'-'));if(!cage)continue;const k=w+'|'+r.mouse;const old=latest.get(k);if(!old||r.date>=old.date)latest.set(k,{date:r.date,week:w,cage,mouse:r.mouse,value:mass})}
+ for(const r of latest.values())stats('weight',r.week,cageGroup(r.cage),r.cage).values.push(r.value);
+ // Each intake measurement covers (previous bottle/feed date, measured date].
+ // Allocate its total evenly across covered days; this avoids putting a Fri–Mon total only in Monday's week.
+ for(const r of db.daily){if(!cages.includes(r.cage))continue;
+  for(const [metric,amountField,dayField,baseField] of [['water','waterMl','waterDays','waterBaselineDate'],['food','foodG','foodDays','foodBaselineDate']]){
+   if(!validMeasured(r[amountField]))continue;
+   let days=Number(r[dayField]);if(!Number.isInteger(days)||days<=0||days>31){if(metric==='water'&&validMeasured(r.waterDirect)&&!r[baseField])days=1;else continue}
+   const baseDate=r[baseField]||plus(r.date,-days);
+   // Per-date intervals must match the stored interval length to prevent accidental backfills.
+   if(diff(r.date,baseDate)!==days)continue;
+   const perDay=Number(r[amountField])/days;
+   for(let offset=1;offset<=days;offset++){
+    const date=plus(baseDate,offset),week=weekFor(date);if(week===null)continue;
+    const item=stats(metric,week,cageGroup(r.cage),r.cage);
+    // Avoid double counting the same cage/day if overlapping data were entered.
+    if(!item.covered.has(date)){item.values.push(perDay);item.covered.add(date)}
+   }
+  }
+ }
+ const result=[];
+ for(let w=1;w<=weeks;w++)for(const def of cageDefs){const group=Number(def.code.slice(1));
+  const row={week:w,group:def.code,groupName:def.label};
+  for(const metric of ['weight','water','food']){
+   const values=[],groups=cages.filter(c=>cageGroup(c)===group);
+   let mice=0,coveredDays=0;
+   for(const cage of groups){const x=grouped.get([metric,w,group,cage].join('|'));if(!x||!x.values.length)continue;
+    const avg=x.values.reduce((a,b)=>a+b,0)/x.values.length;
+    values.push(avg);if(metric==='weight')mice+=x.values.length;else coveredDays+=x.covered.size;
+   }
+   // Group mean of cage means (balanced by cage, not by measurement frequency).
+   row[metric]=values.length?values.reduce((a,b)=>a+b,0)/values.length:null;
+   row[metric+'Cages']=values.length;row[metric+'Mice']=metric==='weight'?mice:null;row[metric+'CageDays']=metric!=='weight'?coveredDays:null;
+  }
+  result.push(row);
+ }
+ return {groups:result,byCage:grouped};
+}
+function chartSVG(lines,unit,limit){
+ const width=970,height=360,left=76,right=22,top=28,bottom=62;
+ const points=lines.flatMap(l=>l.points.filter(p=>p.value!==null));if(!points.length)return '<p class="notice">目前尚無符合條件的資料。請先設定實驗 Day 0，並輸入該期間的測量紀錄；缺測不會被當成 0。</p>';
+ const minVal=Math.min(...points.map(p=>p.value)),maxVal=Math.max(...points.map(p=>p.value));
+ const pad=Math.max((maxVal-minVal)*.16, maxVal===minVal?Math.max(1,maxVal*.1):.1);
+ const lo=Math.max(0,minVal-pad),hi=maxVal+pad,stepW=(width-left-right)/Math.max(limit-1,1);
+ const xpos=w=>left+(w-1)*stepW,ypos=v=>top+(hi-v)/(hi-lo)*(height-top-bottom);
+ let svg=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="每週折線圖 ${safe(unit)}"><rect x="0" y="0" width="${width}" height="${height}" fill="white"/>`;
+ for(let i=0;i<=4;i++){const val=lo+(hi-lo)*i/4,y=ypos(val);svg+=`<line x1="${left}" y1="${y}" x2="${width-right}" y2="${y}" stroke="#e2e8f0"/><text x="${left-12}" y="${y+5}" text-anchor="end" fill="#475569" font-size="14">${val.toFixed(1)}</text>`}
+ for(let w=1;w<=limit;w++){if(w===1||w===limit||w%2===0)svg+=`<text x="${xpos(w)}" y="${height-28}" font-size="14" text-anchor="middle" fill="#475569">${w}</text>`}
+ svg+=`<text x="${width/2}" y="${height-5}" text-anchor="middle" fill="#334155" font-size="15">實驗週次（Week）</text>`;
+ for(const line of lines){const vals=new Map(line.points.map(p=>[p.week,p.value]));let path='';let last=false;
+  for(let w=1;w<=limit;w++){const val=vals.get(w);if(val===null||val===undefined){last=false;continue}path+=(last?' L':' M')+xpos(w).toFixed(1)+' '+ypos(val).toFixed(1);last=true}
+  svg+=`<path d="${path}" stroke="${line.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+  for(const p of line.points){if(p.value===null)continue;svg+=`<circle cx="${xpos(p.week)}" cy="${ypos(p.value)}" r="4.2" fill="${line.color}"><title>${safe(line.name)} · Week ${p.week}: ${fmt(p.value,2)} ${safe(unit)}</title></circle>`}
+ }
+ return svg+'</svg><div class="chart-legend">'+lines.map(l=>`<span><i class="chart-dot" style="background:${l.color}"></i>${safe(l.name)}</span>`).join('')+'</div>'
+}
+function renderCharts(){const elem=document.getElementById('weeklyChart');if(!elem)return;
+ const metric=document.getElementById('chartMetric')?.value||'weight';const scope=document.getElementById('chartScope')?.value||'groups';const out=weeklySummary(),weeks=Number(db.settings.weeks||16);
+ const unit={weight:'g／隻',water:'mL／籠／天',food:'g／籠／天'}[metric];
+ let lines=[];
+ if(scope==='groups')lines=cageDefs.map((d,i)=>({name:d.code+' '+d.label,color:GROUP_COLORS[i],points:out.groups.filter(r=>r.group===d.code).map(r=>({week:r.week,value:r[metric]}))}));
+ else lines=cages.map((c,i)=>({name:c,color:CAGE_COLORS[i],points:Array.from({length:weeks},(_,j)=>{const w=j+1;const x=out.byCage.get([metric,w,cageGroup(c),c].join('|'));return {week:w,value:x?.values.length?x.values.reduce((a,b)=>a+b,0)/x.values.length:null}})}));
+ elem.innerHTML=chartSVG(lines,unit,weeks);
+ document.getElementById('chartFootnote').textContent='依 Day 0 劃分 Week 1＝Day 0–6；曲線間的缺測點不連線。體重先以每隻鼠同週最後一次測量計算籠平均，再計算組平均；攝食與飲水為籠層級日均估計。週資料不等於推論統計結果。';
+ const table=document.getElementById('weeklyTable');if(table){const rows=out.groups.filter(r=>['weight','water','food'].some(k=>r[k]!==null));
+ table.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr><th>週</th><th>組別</th><th>體重 g／隻</th><th>有效籠／鼠</th><th>飲水 mL／籠／天</th><th>有效籠／天</th><th>採食 g／籠／天</th><th>有效籠／天</th></tr></thead><tbody>${rows.map(r=>`<tr><td data-label="週">${r.week}</td><td data-label="組別">${safe(r.groupName)}</td><td data-label="體重">${r.weight===null?'—':fmt(r.weight,2)}</td><td data-label="籠／鼠">${r.weightCages}／${r.weightMice}</td><td data-label="飲水">${r.water===null?'—':fmt(r.water,2)}</td><td data-label="籠／天">${r.waterCages}／${r.waterCageDays}</td><td data-label="採食">${r.food===null?'—':fmt(r.food,2)}</td><td data-label="籠／天">${r.foodCages}／${r.foodCageDays}</td></tr>`).join('')}</tbody></table></div>`:'<p class="hint">尚無每週有效紀錄。</p>'}
+ const mini=document.getElementById('dashboardMiniChart');if(mini){const miniLines=cageDefs.map((d,i)=>({name:d.code,color:GROUP_COLORS[i],points:out.groups.filter(r=>r.group===d.code).map(r=>({week:r.week,value:r.weight}))}));mini.innerHTML=chartSVG(miniLines,'g／隻',weeks)}
+}
+function downloadWeeklyCSV(){const data=weeklySummary().groups.map(r=>({week:r.week,group:r.group,groupName:r.groupName,weight_g_per_mouse:r.weight,weight_cages:r.weightCages,weight_mice:r.weightMice,water_mL_per_cage_day:r.water,water_cages:r.waterCages,water_cage_days:r.waterCageDays,food_g_per_cage_day:r.food,food_cages:r.foodCages,food_cage_days:r.foodCageDays}));dl(new Blob([serializeCSV(data)],{type:'text/csv;charset=utf-8'}),'HFD_DAE_weekly_'+today()+'.csv')}
+
+const sheets=()=>({'Experiment_Settings':[db.settings],Groups_Design:cageDefs,Mouse_Registry:mouseList,Daily_Log:db.daily,Body_Weight:db.weight,Health_Observations:db.health,GTT_ITT:db.tests,Sampling:db.samples,DAE_Mixing:db.mix,Weekly_Summary:weeklySummary().groups});function serializeCSV(rows){const cols=[...new Set(rows.flatMap(r=>Object.keys(r)))];return '\ufeff'+[cols,...rows.map(r=>cols.map(c=>r[c]??''))].map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')};function dl(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};function exportAllCSV(){Object.entries(sheets()).forEach(([name,rows],i)=>setTimeout(()=>dl(new Blob([serializeCSV(rows)],{type:'text/csv;charset=utf-8'}),name+'.csv'),i*240))};function exportJSON(){dl(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'HFD_DAE_backup_'+today()+'.json')};async function importJSON(input){const file=input.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.settings||!Array.isArray(data.daily))throw Error('格式不符');if(data.cohort!=='five_group_15_cages_v1')throw Error('不是五組新實驗備份；請勿將原始四組數據匯入新實驗。');const used=[...data.daily.map(r=>r.cage),...['weight','health','tests','samples'].flatMap(k=>(data[k]||[]).map(r=>(r.mouse||'').replace(/-(00|01|10)$/,''))),...(data.mix||[]).map(r=>r.cage)].filter(Boolean);if(used.some(c=>!cages.includes(c)))throw Error('備份包含舊版籠號或其他實驗設計，為保護原始紀錄，禁止直接匯入五組新版。');if(cloudReady){if(cloudHasRows(db)){alert('公開雲端已有紀錄；為避免覆蓋或重複匯入，已停止。請先另存備份。');return}if(!confirm('目前公開雲端沒有實驗紀錄。確定將這份 JSON 備份匯入共用資料庫？'))return;db=normalizeCageIds(data);cloudIds();cloudDirty=true;cloudLocal();startUI();await cloudFlush();alert(cloudDirty?'上傳尚未完成，請查看首頁同步狀態並備份 JSON':'JSON 已匯入雲端');return}if(!confirm('匯入將覆蓋本機目前的所有紀錄，確定嗎？'))return;db=normalizeCageIds(data);save();startUI();alert('匯入成功')}catch(e){alert('匯入失敗：'+e.message)}finally{input.value=''}};function clearData(){if(cloudReady){alert('雲端模式禁止一鍵清除所有資料，請逐筆刪除或由管理員備份後處理。');return}if(confirm('確定清除所有本機紀錄？此操作不可復原，建議先匯出備份。')){db=init();save();startUI()}}
+function exportXLSX(){const output=()=>{let wb=XLSX.utils.book_new();Object.entries(sheets()).forEach(([name,rows])=>{let ws=XLSX.utils.json_to_sheet(rows.length?rows:[{說明:'尚無資料'}]);XLSX.utils.book_append_sheet(wb,ws,name.substring(0,31))});XLSX.writeFile(wb,'HFD_DAE_實驗紀錄_'+today()+'.xlsx')};if(window.XLSX){output();return};const s=document.createElement('script');s.src='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';s.onload=output;s.onerror=()=>alert('無法連線載入 Excel 元件。可使用「下載所有 CSV」或「備份 JSON」。');document.head.appendChild(s)}
+
+// PUBLIC SHARED MODE: no authentication. Access control is PUBLIC by design.
+// All data in public_lab_5g_records/public_lab_5g_settings is readable and editable by anyone
+// with the public endpoint. Do not insert confidential information here.
+const CLOUD_URL='https://xcuvbpukcexouoxiwsdh.supabase.co';
+const CLOUD_PUBLISHABLE='sb_publishable_C7KQm_S9T8y-O4CHO2Uw4A_IR_72-bw';
+const RECORD_TABLE='public_lab_5g_records', SETTINGS_TABLE='public_lab_5g_settings';
+const CLOUD_CATEGORIES=['daily','weight','health','tests','samples','mix'];
+let cloudClient=null,cloudReady=false,cloudDirty=false,cloudSaving=false,cloudRetryNeeded=false,cloudSnapshot=null,cloudChannel=null,cloudTimer=null,cloudLegacy=null,cloudFetchBusy=false,cloudReloadNeeded=false;
+// Do not migrate any old 4-group cohort into the 5-group planning database.
+cloudLegacy=null;
+const cloudLine=(msg,bad=false)=>{const el=document.getElementById('cloudStatus');if(el){el.textContent=msg;el.style.background=bad?'#fff1f2':'#eff6ff';el.style.borderColor=bad?'#fecdd3':'#bfdbfe'}};
+const cloudLocal=()=>localStorage.setItem(KEY,JSON.stringify(db));
+const cloudHasRows=x=>CLOUD_CATEGORIES.some(k=>x?.[k]?.length);
+const cloudFresh=()=>{cloudSnapshot={settings:JSON.stringify(db.settings),ids:{}};for(const cat of CLOUD_CATEGORIES)cloudSnapshot.ids[cat]=new Map(db[cat].map(r=>[r._cloud_id,JSON.stringify(r)]))};
+function cloudIds(){for(const cat of CLOUD_CATEGORIES)for(const r of db[cat])if(!r._cloud_id)r._cloud_id=crypto.randomUUID()}
+async function cloudFetch(){
+ const [r,c]=await Promise.all([
+  cloudClient.from(RECORD_TABLE).select('id,category,data').limit(10000),
+  cloudClient.from(SETTINGS_TABLE).select('settings').eq('id',1).maybeSingle()
+ ]);
+ if(r.error)throw r.error;if(c.error)throw c.error;
+ const next=init();if(c.data?.settings)next.settings={...next.settings,...c.data.settings};
+ for(const item of r.data){if(CLOUD_CATEGORIES.includes(item.category))next[item.category].push({...item.data,_cloud_id:item.id})}
+ return normalizeCageIds(next)
+}
+async function cloudLoad(){
+ if(cloudDirty||cloudSaving){cloudReloadNeeded=true;cloudLine('⏳ 本機仍有待儲存變更，完成後再更新');return}
+ if(cloudFetchBusy)return;cloudFetchBusy=true;cloudLine('☁️ 正在讀取公開共用資料…');
+ try{
+  const incoming=await cloudFetch();
+  if(cloudDirty||cloudSaving){cloudReloadNeeded=true;return}
+  db=incoming;cloudIds();cloudFresh();cloudLocal();startUI();
+  cloudLine('✅ 已載入共用雲端 · '+new Date().toLocaleTimeString('zh-TW'));
+  document.getElementById('cloudUser').textContent='⚠️ 完全免登入・公開共用：知道資料庫端點的人可能讀取、修改或刪除紀錄；僅適合非機密資料。';
+  const button=document.getElementById('migrateButton');
+  if(button)button.style.display=cloudHasRows(cloudLegacy)&&!cloudHasRows(db)?'inline-block':'none';
+ }catch(e){cloudLine('❌ 雲端讀取失敗：'+e.message+'。請先在 Supabase 執行新版 SQL',true)}
+ finally{cloudFetchBusy=false}
+}
+function cloudQueueSave(){if(cloudTimer)clearTimeout(cloudTimer);cloudLine('⏳ 等待儲存至雲端…');cloudTimer=setTimeout(()=>cloudFlush(),450)}
+async function cloudFlush(){
+ if(!cloudReady||cloudSaving)return;if(!cloudDirty)return;
+ cloudSaving=true;cloudDirty=false;cloudLine('⏳ 正在儲存…');
+ try{
+  cloudIds();const committed=JSON.parse(JSON.stringify(db));const operations=[];
+  for(const cat of CLOUD_CATEGORIES){
+   const previous=cloudSnapshot.ids[cat];const current=new Map(db[cat].map(r=>[r._cloud_id,JSON.stringify(r)]));
+   for(const row of db[cat]){
+    if(previous.get(row._cloud_id)===JSON.stringify(row))continue;
+    const data={...row};delete data._cloud_id;
+    operations.push({type:'upsert',item:{id:row._cloud_id,category:cat,data}})
+   }
+   for(const old of previous.keys())if(!current.has(old))operations.push({type:'delete',id:old})
+  }
+  for(const op of operations){
+   let result;
+   if(op.type==='upsert')result=await cloudClient.from(RECORD_TABLE).upsert(op.item,{onConflict:'id'});
+   else result=await cloudClient.from(RECORD_TABLE).delete().eq('id',op.id);
+   if(result.error)throw result.error;
+  }
+  if(cloudSnapshot.settings!==JSON.stringify(db.settings)){
+   const result=await cloudClient.from(SETTINGS_TABLE).upsert({id:1,settings:db.settings},{onConflict:'id'});
+   if(result.error)throw result.error;
+  }
+  const actual=db;db=committed;cloudFresh();db=actual;cloudLocal();
+  if(JSON.stringify(db)!==JSON.stringify(committed))cloudDirty=true;
+  cloudLine(cloudDirty?'⏳ 有後續更動待儲存':'✅ 已儲存到共用雲端 · '+new Date().toLocaleTimeString('zh-TW'));
+ }catch(e){cloudDirty=true;cloudRetryNeeded=true;cloudLine('❌ 儲存失敗：'+e.message+'。請匯出 JSON 再重試。',true)}
+ finally{cloudSaving=false;if(cloudDirty){cloudLocal();if(!cloudRetryNeeded)cloudQueueSave()}else if(cloudReloadNeeded){cloudReloadNeeded=false;setTimeout(cloudLoad,250)}cloudRetryNeeded=false}
+}
+async function cloudRetry(){if(!cloudReady)return alert('尚未連接共用雲端，請確認 SQL 及網路');cloudDirty=true;await cloudFlush()}
+async function cloudRefresh(){if(cloudDirty){alert('有尚未同步的修改，請先重試儲存或備份 JSON');return}await cloudLoad()}
+function cloudSubscribe(){
+ if(cloudChannel)cloudClient.removeChannel(cloudChannel);
+ cloudChannel=cloudClient.channel('hfd-dae-five-groups-shared')
+  .on('postgres_changes',{event:'*',schema:'public',table:RECORD_TABLE},()=>{if(!cloudDirty&&!cloudSaving)cloudLoad();else cloudReloadNeeded=true})
+  .on('postgres_changes',{event:'*',schema:'public',table:SETTINGS_TABLE},()=>{if(!cloudDirty&&!cloudSaving)cloudLoad();else cloudReloadNeeded=true})
+  .subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')cloudLine('⚠️ 即時同步連線中斷，請點重新讀取雲端',true)});
+}
+async function cloudMigrateLegacy(){
+ if(!cloudHasRows(cloudLegacy))return alert('沒有舊版紀錄可轉移');
+ if(cloudHasRows(db))return alert('共用雲端已有紀錄，為防重複／覆蓋，停止轉移');
+ if(!confirm('你將把本機舊資料放到任何訪客都可能存取的公開資料庫。是否確認？請先備份 JSON。'))return;
+ db=normalizeCageIds(JSON.parse(JSON.stringify(cloudLegacy)));cloudIds();cloudDirty=true;cloudLocal();startUI();await cloudFlush();
+ if(!cloudDirty)document.getElementById('migrateButton').style.display='none'
+}
+async function cloudBoot(){
+ if(!window.supabase){cloudLine('❌ Supabase 元件無法載入，請檢查網路連線',true);return}
+ try{
+  cloudClient=window.supabase.createClient(CLOUD_URL,CLOUD_PUBLISHABLE,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+  // Check DB tables before enabling remote writes; never sign in or request approval.
+  const data=await cloudFetch();db=data;cloudIds();cloudReady=true;cloudFresh();cloudLocal();startUI();
+  cloudLine('✅ 公開雲端已連接 · '+new Date().toLocaleTimeString('zh-TW'));
+  document.getElementById('cloudUser').textContent='⚠️ 免登入公開共用模式：資料不具私人存取限制，請勿輸入機密資料。';
+  const button=document.getElementById('migrateButton');
+  if(button)button.style.display=cloudHasRows(cloudLegacy)&&!cloudHasRows(db)?'inline-block':'none';
+  cloudSubscribe();
+ }catch(e){cloudLine('❌ 無法連接公開共用資料庫：'+e.message+'。請先執行新版 SQL。',true)}
+}
+
+function startUI(){renderNav();for(const id of ['calcCage','dailyCage'])opts(id,cages);rebuildMouseList();for(const id of ['weightMouse','healthMouse','testMouse','sampleMouse'])opts(id,mouseList);set('birth',db.settings.birth);set('start',db.settings.start);set('weeks',db.settings.weeks);for(const id of ['dailyDate','weightDate','healthDate','testDate','sampleDate'])set(id,today());set('dailySummaryDate',today());document.getElementById('calcCage').onchange=e=>{set('calcDose',({3:100,4:200,5:200})[cageGroup(e.target.value)]||0);calculate()};set('calcDose',({3:100,4:200,5:200})[cageGroup(v('calcCage'))]||0);refreshDates();calculate();renderTables();dailyPreview()};for(const id of ['dailyDate','dailyCage','waterFinal','waterRefill','waterLoss','waterDirect','foodFinal','foodRefill','foodSpill'])document.getElementById(id).addEventListener('input',dailyPreview);startUI();cloudBoot();
+</script></body></html>
